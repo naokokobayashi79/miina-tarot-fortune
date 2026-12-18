@@ -1,0 +1,11 @@
+{
+  "name": "miina-tarot-fortune",
+  "private": true,
+  "scripts": {
+    "images": "python3 scripts/optimize_images.py",
+    "serve": "python3 -m http.server 8787 --directory public",
+    "test": "node tests/e2e.mjs",
+    "check-release": "node scripts/check_release.mjs",
+    "deploy": "npm run check-release && npx wrangler deploy"
+  }
+}

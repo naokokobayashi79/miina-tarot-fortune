@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>魔女っ子ミーナの魔法タロット</title>
+<meta name="claude:search" content="魔女っ子ミーナと黒猫ルナが案内する、スマホ向けのタロット占いアプリ。今日の運勢・恋愛運・仕事運・金運・過去現在未来の占いと、22枚のタロット図鑑、占い履歴があります。裏向きのカードを選んでめくると、ひとことやキーワードを読めます。紫と金のかわいいイラストのカードです。">
+<meta name="description" content="魔女っ子ミーナと黒猫ルナが案内する、やさしいタロット占い。今日の運勢・恋愛運・仕事運・金運・過去現在未来とタロット図鑑。">
+<meta name="theme-color" content="#4a2370">
+<link rel="icon" href="img/thumbs/00.webp">
+<link rel="preload" as="image" href="img/cover.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="dev-banner" class="dev-banner" hidden>開発用プレビュー（仮画像あり・本番前に差し替え）</div>
+
+<main id="app">
+  <!-- トップ -->
+  <section id="view-top" class="view" hidden>
+    <div class="hero">
+      <h1 class="visually-hidden">魔女っ子ミーナの魔法タロット</h1>
+      <img id="cover" class="cover" src="img/cover.webp" width="800" height="1200"
+           alt="魔女っ子ミーナの魔法タロット 表紙" decoding="async" fetchpriority="high">
+      <div class="cta-wrap">
+        <a class="btn-primary" id="btn-today" href="#today">今日の運勢を占う</a>
+      </div>
+    </div>
+    <div class="below">
+      <div class="greet">
+        <p>こんにちは、ミーナだよ。相棒の黒猫ルナも一緒。</p>
+        <p>今日はどんなことを占ってみる？</p>
+      </div>
+      <h2 class="sec-title">ほかの占い</h2>
+      <nav class="menu" data-menu="top"></nav>
+      <nav class="links" aria-label="そのほか">
+        <a href="#history">占い履歴</a><a href="#favorites">お気に入り</a><a href="#settings">設定</a>
+        <a href="#about">このアプリについて</a><a href="#notice">利用上の注意事項</a><a href="#privacy">プライバシーポリシー</a>
+      </nav>
+      <p class="foot">占いはエンターテインメントと自己理解のためのものです。<br>占いはこの端末の中で行い、内容を外部に送信しません。</p>
+    </div>
+  </section>
+
+  <!-- 占い（今日の運勢・恋愛運・仕事運・金運・過去現在未来） -->
+  <section id="view-reading" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a><span class="bar-links"><a href="#history">履歴</a><a href="#settings">設定</a></span></header>
+    <p class="kicker" id="rd-kicker"></p>
+    <h2 class="page-title" id="rd-title"></h2>
+
+    <div id="rd-intro" class="stage">
+      <p class="mina-says">深呼吸をひとつ。心がひかれるカードを選んでね。</p>
+      <p class="intro-text" id="rd-intro-text"></p>
+      <ol class="slots-preview" id="rd-slots-preview" hidden></ol>
+      <button type="button" class="btn-primary" id="btn-shuffle">カードをシャッフルする</button>
+    </div>
+
+    <div id="rd-spread" class="stage" hidden>
+      <p class="mina-says" id="rd-guide"></p>
+      <ol class="slots" id="rd-slots" hidden></ol>
+      <div class="spread" id="spread" role="group" aria-label="裏向きのカード22枚"></div>
+    </div>
+
+    <div id="rd-reveal" class="stage" hidden>
+      <p class="mina-says">カードがひらくよ…</p>
+      <div class="reveal" id="reveal"></div>
+      <button type="button" class="btn-ghost" id="btn-skip">演出をスキップ</button>
+    </div>
+
+    <div id="rd-result" hidden></div>
+
+    <div class="more" id="rd-more">
+      <h2 class="sec-title">ほかの占いもしてみる？</h2>
+      <nav class="menu" data-menu="reading"></nav>
+      <a class="btn-primary" href="#top">トップへ戻る</a>
+    </div>
+  </section>
+
+  <!-- タロット図鑑 -->
+  <section id="view-cards" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <p class="kicker">大アルカナ 22枚</p>
+    <h2 class="page-title">タロット図鑑</h2>
+    <p class="intro-text center">カードをタップすると、正位置と逆位置の意味が見られるよ。</p>
+    <ul class="deck" id="deck"></ul>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+
+  <!-- 図鑑の詳細 -->
+  <section id="view-card" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#cards">‹ 図鑑へ</a></header>
+    <div class="seg" role="group" aria-label="カードの向き">
+      <a id="seg-u" href="#">正位置</a><a id="seg-r" href="#">逆位置</a>
+    </div>
+    <div id="card-detail"></div>
+    <nav class="pager"><a id="card-prev" href="#">‹ 前のカード</a><a id="card-next" href="#">次のカード ›</a></nav>
+    <a class="btn-primary" href="#cards">図鑑へ戻る</a>
+  </section>
+
+  <!-- 履歴・お気に入り -->
+  <section id="view-history" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <p class="kicker">この端末に保存された結果</p>
+    <h2 class="page-title">占い履歴</h2>
+    <div class="tabs" role="tablist">
+      <a id="tab-all" href="#history" role="tab">すべて</a><a id="tab-fav" href="#favorites" role="tab">お気に入り</a>
+    </div>
+    <ul class="hist" id="hist"></ul>
+    <p class="empty" id="hist-empty" hidden></p>
+    <button type="button" class="btn-ghost danger" id="btn-clear">すべての履歴を削除</button>
+    <p class="note">履歴はこの端末のブラウザの中だけに保存され、最大100件まで残ります。</p>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+
+  <!-- 履歴の1件 -->
+  <section id="view-saved" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#history">‹ 履歴へ</a></header>
+    <div id="saved-result"></div>
+    <a class="btn-primary" href="#history">履歴へ戻る</a>
+  </section>
+
+  <!-- 設定 -->
+  <section id="view-settings" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <h2 class="page-title">設定</h2>
+    <div class="panel">
+      <label class="toggle"><input type="checkbox" id="set-sound"><span>効果音（カードをめくる音）</span></label>
+      <label class="toggle"><input type="checkbox" id="set-motion"><span>アニメーションを減らす</span></label>
+      <p class="note">効果音は最初はオフです。端末で「視差効果を減らす」などを設定している場合は、ここがオフでも動きを減らします。</p>
+    </div>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+
+  <!-- このアプリについて -->
+  <section id="view-about" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <h2 class="page-title">このアプリについて</h2>
+    <article class="prose">
+      <p>はじめまして、魔女っ子ミーナだよ。相棒の黒猫ルナと一緒に、タロットカードからのメッセージを届けに来たよ。</p>
+      <h3>魔女っ子ミーナの魔法タロットとは</h3>
+      <p>大アルカナ22枚を、ミーナとルナが描かれたオリジナルのカードで占うアプリです。未来を言い当てるためではなく、自分の感覚を信じること、立ち止まってもいいこと、すでにあなたの中にある力に気づくことを大切にしています。</p>
+      <h3>占いのしくみ</h3>
+      <p>カードは、この端末の中で公平な乱数を使って22枚から選びます。正位置と逆位置はそれぞれ2分の1です。文章はすべて、みーなさんが書いたカードの言葉をもとにアプリに同梱しています。AIによる文章の生成は使っていません。</p>
+      <h3>今日の運勢について</h3>
+      <p>今日の運勢は1日1枚です。同じ日にもう一度開くと、その日に引いたカードをもう一度読めます。日付が変わると（この端末の時計で0時）、また新しく引けます。</p>
+    </article>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+
+  <section id="view-notice" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <h2 class="page-title">利用上の注意事項</h2>
+    <article class="prose">
+      <p>このアプリのタロット占いは、エンターテインメントと自己理解を目的としたものです。</p>
+      <p>未来や相手の気持ちを事実として保証するものではありません。</p>
+      <p>医療・法律・お金の運用など大切な判断は、必要に応じて専門家に相談してください。</p>
+      <p>カードのメッセージはひとつのヒントとして、あなた自身の気持ちと選択を大切にしてください。</p>
+      <h3>つらい気持ちを抱えているときは</h3>
+      <p>ひとりで抱えこまずに、信頼できる人や相談窓口に話してみてください。<br>よりそいホットライン：0120-279-338（24時間・無料）</p>
+    </article>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+
+  <section id="view-privacy" class="view" hidden>
+    <header class="bar"><a class="btn-back" href="#top">‹ トップへ</a></header>
+    <h2 class="page-title">プライバシーポリシー</h2>
+    <article class="prose">
+      <p>このアプリは、名前・メールアドレス・相談内容などの個人情報を集めません。</p>
+      <h3>端末に保存するもの</h3>
+      <p>今日引いたカード、占い履歴とお気に入り、設定は、お使いのブラウザの中（localStorage）だけに保存します。外部のサーバーには送信しません。</p>
+      <p>ブラウザのサイトデータを削除すると、これらの記録も消えます。履歴は「占い履歴」のページからいつでも削除できます。</p>
+      <h3>外部への通信</h3>
+      <p>このアプリは生成AIや外部のAPIを使いません。アクセス解析や広告の仕組みも入っていません。</p>
+    </article>
+    <a class="btn-primary" href="#top">トップへ戻る</a>
+  </section>
+</main>
+
+<!-- シェア画像 -->
+<div class="overlay" id="overlay" hidden role="dialog" aria-modal="true" aria-label="シェア画像">
+  <div class="sheet">
+    <img id="share-img" alt="占い結果のシェア画像">
+    <p class="note">画像を長押しすると保存できます。</p>
+    <button type="button" class="btn-primary" id="btn-share-file" hidden>この画像を共有する</button>
+    <button type="button" class="btn-ghost" id="btn-overlay-close">閉じる</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>

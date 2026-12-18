@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers の静的アセットとして配信（サーバー処理なし）
+  "name": "miina-tarot",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  }
+}
